@@ -1,0 +1,232 @@
+/* Front page: one grid, one visual, one line of words. */
+
+.front {
+  --pad: clamp(20px, 3.2vw, 52px);
+  --gap: clamp(20px, 3vw, 48px);
+  --mist: #cfd0d8;
+  --muted: rgba(242, 239, 232, 0.4);
+  --rule: rgba(242, 239, 232, 0.14);
+
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100svh;
+  min-height: 560px;
+  padding: var(--pad);
+  background: var(--ink);
+  color: var(--mist);
+}
+
+.front-head {
+  position: relative;
+  z-index: 30;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.front-name {
+  font-family: 'Antonio', sans-serif;
+  font-size: clamp(1.6rem, 2.2vw, 2.2rem);
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--paper);
+}
+
+.front-work-toggle,
+.front-nav button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--paper);
+  cursor: pointer;
+}
+
+.front-work-toggle {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.front-work-toggle:hover,
+.front-nav button:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.front :focus-visible {
+  outline: 1px solid var(--paper);
+  outline-offset: 4px;
+}
+
+.front-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--gap);
+  min-height: 0;
+  padding-block: clamp(28px, 5vh, 64px);
+}
+
+.front-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 2rem;
+}
+
+.front-title {
+  margin: 0;
+  font-family: 'Antonio', sans-serif;
+  font-size: clamp(3.4rem, 8.4vw, 9.6rem);
+  font-weight: 400;
+  line-height: 0.86;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: var(--paper);
+}
+
+.front-title span {
+  display: block;
+}
+
+.front-line {
+  margin: 0;
+  max-width: 48ch;
+  font-family: 'Courier New', monospace;
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--mist);
+}
+
+.front-visual {
+  position: relative;
+  height: 100%;
+  /* The sea photo ends in a black band below y=330 of 360; this ratio crops it off. */
+  aspect-ratio: 240 / 328;
+  margin: 0;
+  overflow: hidden;
+  background: #020303;
+}
+
+.front-visual img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transform-origin: center top;
+  filter: brightness(0.92) saturate(0.94);
+}
+
+.front-foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--gap);
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+}
+
+.front-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.8rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.front-nav button {
+  font-weight: 600;
+}
+
+.front-nav span {
+  color: var(--muted);
+  cursor: default;
+}
+
+.front-mode {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+/* Work drawer */
+
+.work-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  background: rgba(2, 3, 3, 0.6);
+}
+
+.work-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  width: min(460px, 100vw);
+  overflow-y: auto;
+  padding: calc(clamp(20px, 3.2vw, 52px) + 3.4rem) clamp(20px, 3.2vw, 52px) 2.5rem;
+  border-left: 1px solid rgba(242, 239, 232, 0.14);
+  background: var(--ink);
+}
+
+.work-list {
+  display: grid;
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.work-list a {
+  display: block;
+}
+
+.work-list img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background: #020303;
+}
+
+.work-list p {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0.7rem 0 0;
+  font-size: 0.9rem;
+}
+
+.work-list strong {
+  font-weight: 600;
+  color: var(--paper);
+}
+
+.work-list p span {
+  color: rgba(242, 239, 232, 0.5);
+}
+
+@media (max-width: 820px) {
+  .front {
+    height: auto;
+    min-height: 100svh;
+  }
+
+  .front-main {
+    grid-template-columns: 1fr;
+  }
+
+  .front-visual {
+    order: 2;
+    width: 100%;
+    height: auto;
+  }
+
+  .front-foot {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+}
